@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Volea Pádel · Reservas (muestra)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Muestra de página de reservas para un complejo de pádel. Hecha por Brandwave.">
+<meta name="theme-color" content="#1b1838">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#1b1838;--arena:#f6e9d2;--barro:#d9512a;--agua:#0f6f9c;--bola:#dcef45;--rosa:#f3b7a0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 Onest,system-ui,sans-serif;color:var(--tinta);background:var(--tinta);overflow-x:hidden}
+h1,h2,h3{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;line-height:1.02;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--bola);outline-offset:3px}
+#mapa{position:fixed;inset:0;width:100%;height:100lvh;z-index:0;touch-action:pan-y}
+main,footer{position:relative;z-index:1;pointer-events:none}
+main .toca,main .solida,footer{pointer-events:auto}
+.bar{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top)) 18px 0;color:#fff}
+.marca{font:400 22px/1 "Dela Gothic One",sans-serif;display:flex;align-items:center;min-height:44px;text-decoration:none;text-shadow:0 2px 12px #1b1838aa}
+.nota{font-size:16px;font-weight:600;background:#1b1838cc;border-radius:99px;padding:6px 14px}
+
+/* portada: el mapa vivo */
+.inicio{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:78px 16px calc(14px + env(safe-area-inset-bottom));color:#fff}
+.inicio h1{font-size:clamp(38px,11.4vw,92px);text-shadow:0 3px 22px #1b1838b0;max-width:9.5em}
+.inicio h1 em{font-style:normal;color:var(--bola)}
+.tablero{background:var(--arena);color:var(--tinta);border-radius:26px;padding:16px;width:min(100%,560px);box-shadow:0 16px 44px #1b183866}
+.dias{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.dias button{min-height:46px;border-radius:13px;font-weight:600;background:#fff}
+.dias button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.hora{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px}
+.hora output{font:400 44px/1 "Dela Gothic One",sans-serif;font-variant-numeric:tabular-nums}
+.hora span{font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:none;display:block;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#ffc9a3,#8fd3f5 22%,#8fd3f5 55%,#ef7d4c 70%,#3b2f7a 82%)}
+input[type=range]::-moz-range-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#ffc9a3,#8fd3f5 22%,#8fd3f5 55%,#ef7d4c 70%,#3b2f7a 82%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:42px;margin-top:-15px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#f7ffa8,var(--bola) 45%,#b4c927);border:3px solid var(--tinta)}
+input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;background:var(--bola);border:3px solid var(--tinta)}
+.canchas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.canchas button{min-height:70px;border-radius:14px;background:var(--agua);color:#fff;font-weight:600;font-size:16px;line-height:1.15;padding:6px 2px;transition:transform .15s}
+.canchas button b{display:block;font:400 23px/1.1 "Dela Gothic One",sans-serif}
+.canchas button:active{transform:scale(.95)}
+.canchas button.no{background:#e4d5bb;color:#6a5a4a}
+
+/* la escena que cambia al bajar */
+.pasos{height:460svh;position:relative}
+.fija{position:sticky;top:0;height:100svh;display:flex;align-items:flex-end;padding:0 16px max(26px,env(safe-area-inset-bottom))}
+.paso{position:absolute;left:16px;right:16px;bottom:max(26px,env(safe-area-inset-bottom));max-width:480px;border-radius:26px;padding:20px 20px 22px;opacity:0;transform:translateY(26px);transition:opacity .35s,transform .35s;visibility:hidden}
+.paso.on{opacity:1;transform:none;visibility:visible}
+.paso h2{font-size:clamp(30px,8.4vw,50px);margin-bottom:8px}
+.paso:nth-child(1){background:var(--bola)}.paso:nth-child(2){background:#fff}.paso:nth-child(3){background:var(--barro);color:#fff}.paso:nth-child(4){background:#d9f7d0}
+.globo{background:#fff;border-radius:4px 16px 16px;padding:12px 14px;margin-top:12px;white-space:pre-line}
+
+.solida{position:relative}
+.pique{position:absolute;left:0;right:0;bottom:calc(100% - 1px);width:100%;height:clamp(54px,11vw,120px);display:block}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 24px;border-radius:16px;font-weight:800;font-size:18px;background:var(--tinta);color:#fff;text-decoration:none;text-align:center}
+.b.bola{background:var(--bola);color:var(--tinta)}
+
+/* extras */
+.extras{background:var(--barro);color:#fff;padding:56px 16px 84px}
+.extras h2,.falta h2,.dueno h2{font-size:clamp(38px,11vw,84px);max-width:9em}.dueno h2{font-size:clamp(34px,9.4vw,60px)}
+.extras>div,.falta>div{max-width:1120px;margin:auto}
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.ex{position:relative;border-radius:24px;overflow:hidden;background:var(--c);color:var(--tinta);display:flex;flex-direction:column}
+.ex canvas{width:100%;aspect-ratio:1;display:block}
+.ex div{padding:0 14px 14px;margin-top:auto}
+.ex h3{font-size:21px}.ex p{font-weight:600}
+.ex button{width:100%;min-height:48px;border-radius:13px;background:var(--tinta);color:#fff;font-weight:800;margin-top:10px}
+.ex button.si{background:#fff;color:var(--tinta)}
+.ex.gr{grid-column:1/-1}.ex.gr canvas{aspect-ratio:16/11}.ex.gr h3{font-size:32px}
+
+/* te falta uno */
+.falta{background:var(--bola);padding:60px 16px 88px}
+.falta p.l{max-width:34em;margin-top:12px;font-size:18px}
+.part{margin-top:26px;display:grid;gap:14px}
+.juego{background:var(--agua);border-radius:22px;padding:14px;color:#fff;border:4px solid #fff}
+.juego header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:10px}
+.juego header b{font:400 25px/1.1 "Dela Gothic One",sans-serif}
+.cuad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 6px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+.cuad i{background:#fff;border-radius:4px}
+.cuad span,.cuad button{min-height:86px;border-radius:14px;display:grid;place-items:center;text-align:center;font-weight:600;font-size:16px;line-height:1.15;padding:4px;overflow-wrap:anywhere}
+.cuad span{background:#ffffff2e}
+.cuad button{background:var(--bola);color:var(--tinta);font-weight:800;border:3px dashed var(--tinta)}
+
+/* modo dueño */
+.dueno{min-height:190svh;position:relative;color:#fff;padding:0 16px}
+.dueno .tit{padding-top:14svh}.dueno .tit>div{background:var(--tinta);border-radius:26px;padding:20px;max-width:560px}
+.dueno .tit p{max-width:28em;font-size:18px;margin-top:12px;font-weight:600}
+.panel{position:sticky;top:max(12px,calc(100svh - 560px));margin-top:54svh;margin-bottom:90px;background:#fff;color:var(--tinta);border-radius:26px;padding:16px;max-width:520px;box-shadow:0 18px 50px #0009}
+.caja{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:10px}
+.caja b{white-space:nowrap;font:400 clamp(27px,8vw,38px)/1 "Dela Gothic One",sans-serif;font-variant-numeric:tabular-nums}
+.fila{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:2px solid #efe3cd}
+.fila .n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:400 21px/1 "Dela Gothic One",sans-serif;background:var(--c);color:#fff}
+.fila p{line-height:1.25}.fila p b{display:block}
+.fila button{min-height:46px;min-width:88px;border-radius:12px;background:var(--bola);font-weight:800;padding:0 12px}
+.fila button[disabled]{background:#e7f3e2;color:#285c2a;cursor:default}
+.espera{margin-top:10px;background:var(--arena);border-radius:16px;padding:12px}
+.espera button{width:100%;min-height:50px;border-radius:12px;background:var(--barro);color:#fff;font-weight:800;margin-top:8px}
+
+footer{background:var(--arena);padding:60px 16px 120px}
+footer>div{max-width:1120px;margin:auto;display:grid;gap:20px}
+footer h2{font-size:clamp(34px,9.4vw,70px);max-width:11em}
+footer p{max-width:36em}
+
+.pide{position:fixed;z-index:5;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--tinta);color:#fff;border-radius:20px;padding:9px 9px 9px 18px;box-shadow:0 10px 34px #0007;transform:translateY(160%);visibility:hidden;transition:transform .3s,visibility .3s;max-width:560px;margin:auto}
+.pide.on{transform:none;visibility:visible}
+.pide b{display:block;line-height:1.2}
+
+dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:none;max-height:92svh;border-radius:28px 28px 0 0;background:#fff;color:var(--tinta);overflow:auto}
+dialog::backdrop{background:#1b183899}
+@media(min-width:700px){dialog{margin:auto;border-radius:28px}}
+.hoja{padding:20px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:16px}
+.hoja h2{font-size:33px;padding-right:56px}
+.x{position:absolute;right:12px;top:12px;width:48px;height:48px;border-radius:50%;background:var(--arena);font-size:24px}
+.dur{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dur button{min-height:58px;border-radius:14px;background:var(--arena);font-weight:600;line-height:1.2}
+.dur button[aria-pressed=true]{background:var(--agua);color:#fff}
+.dur button[disabled]{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.sum{display:grid;gap:4px}
+.sum div{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:6px}
+.sum button{width:46px;height:46px;border-radius:12px;background:var(--arena);font-size:23px;font-weight:800}
+.sum output{min-width:26px;text-align:center;font-weight:800}
+.hoja label{font-weight:600;display:grid;gap:6px}
+.hoja input{min-height:52px;border:2px solid #cbb994;border-radius:14px;padding:0 14px;width:100%;background:#fff}
+.mal{color:#a5260c;font-weight:600}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tot b{font:400 34px/1 "Dela Gothic One",sans-serif}
+[hidden]{display:none!important}
+
+@media(min-width:900px){
+ .inicio{padding:96px 48px 40px}.bar{padding:20px 48px 0}
+ .tablero{padding:20px}
+ .fija{padding:0 48px}.paso{left:48px;bottom:12vh;padding:28px}
+ .extras,.falta,footer{padding-left:48px;padding-right:48px}
+ .lista{grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;gap:16px}
+ .ex.gr{grid-column:span 2;grid-row:span 2}.ex.gr canvas{aspect-ratio:auto;flex:1;min-height:0}
+ .part{grid-template-columns:1fr 1fr}
+ .dueno{padding:0 48px;min-height:170svh}.panel{margin-left:auto}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .inicio{padding-top:64px;gap:14px}.inicio h1{font-size:34px}
+ .paso{max-width:380px;padding:14px 16px}.paso h2{font-size:26px}
+ .panel{position:relative;top:0}
+}
+@media(max-width:359px){.dias button,.canchas button{padding:4px 0;letter-spacing:-.05em}.cuad{gap:5px}.cuad button{padding:0;border-width:2px;letter-spacing:-.05em}.hora output{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="mapa" aria-hidden="true"></canvas>
+<div class="bar"><a class="marca" href="#inicio">La Volea</a><span class="nota">Club de ejemplo</span></div>
+<main>
+<section class="inicio" id="inicio">
+ <h1>Mové la hora.<br><em>Tocá tu cancha.</em></h1>
+ <div class="tablero toca">
+  <div class="dias" id="dias" role="group" aria-label="Día"></div>
+  <div class="hora"><output id="hh" for="hora">19:00</output><span id="libres" aria-live="polite"></span></div>
+  <input type="range" id="hora" min="7" max="22" step="1" value="19" aria-label="Hora de la reserva">
+  <div class="canchas" id="canchas"></div>
+ </div>
+</section>
+<section class="pasos" id="pasos">
+ <div class="fija">
+  <article class="paso on"><h2>Ves todo el complejo</h2><p>Azul está libre. Naranja está jugando. Nadie tiene que preguntar "¿hay cancha?".</p></article>
+  <article class="paso"><h2>Entrás a la tuya</h2><p>Tocás una libre y elegís una hora, hora y media o dos.</p></article>
+  <article class="paso"><h2>¿Sin paleta? La sumás</h2><p>Paletas, pelotas y agua entran en la misma reserva.</p></article>
+  <article class="paso"><h2>Llega escrito</h2><p>El club recibe la reserva completa por WhatsApp.</p><div class="globo" id="globo"></div></article>
+ </div>
+</section>
+<section class="extras solida" id="extras">
+ <svg class="pique" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#d9512a" d="M0 120V20Q190 20 330 116Q470 40 610 116Q720 62 830 116Q915 80 1000 116Q1060 94 1120 116L1200 120Z"/></svg>
+ <div><h2>Vení con las manos vacías</h2><div class="lista" id="lista"></div></div>
+</section>
+<section class="falta solida" id="falta">
+ <svg class="pique" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#dcef45" d="M1200 120V20Q1010 20 870 116Q730 40 590 116Q480 62 370 116Q285 80 200 116Q140 94 80 116L0 120Z"/></svg>
+ <div><h2>¿Les falta uno?</h2><p class="l">Tocá un lugar libre y te sumás al partido.</p><div class="part" id="part"></div></div>
+</section>
+<section class="dueno" id="dueno">
+ <div class="tit"><div><h2>Y así lo ve el dueño</h2><p>Quién juega, cuánto falta y quién debe. Probá cobrar o liberar un turno.</p></div></div>
+ <div class="panel toca">
+  <div class="caja"><span>Caja de hoy<br>(datos de ejemplo)</span><b id="caja">Bs 1.240</b></div>
+  <div id="filas"></div>
+  <div class="espera"><p id="esp" aria-live="polite"><b>Lista de espera, 20:00:</b> Rodrigo y 2 más.</p><button id="libera">Cancelaron la de las 20:00</button></div>
+ </div>
+</section>
+</main>
+<footer><div>
+ <h2>¿Tenés un complejo?</h2>
+ <p>Esta es una muestra hecha por Brandwave. El club, los nombres y los precios son inventados. Cambiamos las canchas, los colores, los horarios y los precios por los tuyos.</p>
+ <p><a class="b" id="quiero" target="_blank" rel="noopener">Quiero una para mi club</a></p>
+</div></footer>
+<div class="pide" id="pide"><span id="pt"></span><button class="b bola" id="ver">Ver reserva</button></div>
+<dialog id="hoja" aria-labelledby="hj"><button class="x" aria-label="Cerrar" id="cerrar">×</button><form class="hoja" novalidate>
+ <h2 id="hj"></h2>
+ <div class="dur" id="dur" role="group" aria-label="Duración"></div>
+ <div class="sum" id="sum"></div>
+ <label>Tu nombre<input id="nom" autocomplete="given-name" maxlength="40"></label>
+ <p class="mal" id="mal" role="alert" hidden>Escribí tu nombre para que el club sepa quién reserva.</p>
+ <div class="tot"><span>Total de ejemplo</span><b id="tot"></b></div>
+ <button class="b bola" type="submit">Reservar por WhatsApp</button>
+ <p>En esta muestra el mensaje le llega a Brandwave.</p>
+</form></dialog>
+<script src="three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
