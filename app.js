@@ -1,5 +1,5 @@
 'use strict';
-const $=q=>document.querySelector(q),WA='12516430051',quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=q=>document.querySelector(q),WA='59162219607',quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---------- datos de ejemplo
 const EX=[{id:'quincho',n:'Quincho con parrilla',s:'para el tercer tiempo',p:100,c:'#ffd7a8',u:'por turno'},{id:'paleta',n:'Paleta',p:15,c:'#bfe6f5',u:'cada una'},{id:'pelotas',n:'Tubo de pelotas',p:35,c:'#f6ffb0',u:'tres nuevas'},{id:'agua',n:'Agua fría',p:8,c:'#cfd0ff',u:'medio litro'},{id:'toalla',n:'Toalla',p:10,c:'#ffd0c2',u:'limpia'}];
 const JU=[{d:'Hoy, 20:00',n:'Nivel tranquilo',g:['Vale','Diego',null,'Nico']},{d:'Mañana, 7:00',n:'Antes del trabajo',g:['Caro',null,'Seba',null]}];

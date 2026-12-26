@@ -1,5 +1,5 @@
 'use strict';
-const $=q=>document.querySelector(q),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,WA='12516430051',CLAVE='lavolea-2';
+const $=q=>document.querySelector(q),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,WA='59162219607',CLAVE='lavolea-2';
 const COL={libre:'#4be08a',juega:'#59b8ff',pronto:'#ffd23f',debe:'#ff5a4d'};
 const COSAS=[['Agua',8],['Isotónica',15],['Tubo de pelotas',35],['Alquiler de paleta',15],['Cerveza',18],['Hamburguesa',35]];
 const el=(t,p={},...h)=>{const e=document.createElement(t);for(const k in p)k=='c'?e.style.setProperty('--c',p[k]):k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...h);return e};
